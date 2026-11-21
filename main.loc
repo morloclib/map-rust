@@ -1,0 +1,43 @@
+module map-rust (*)
+
+import map
+import root-rust
+
+type Rust => (Map a b) = "std::collections::BTreeMap<$1, $2>" a b
+
+source Rust from "map.rs"
+    ( "morloc_map_keys" as keys
+    , "morloc_map_values" as values
+    , "morloc_map_lookup" as lookup
+    , "morloc_map_insert" as insert
+    , "morloc_map_delete" as delete
+    , "morloc_map_from_list" as fromList
+    , "morloc_map_to_list" as toList
+    , "morloc_map_map_values" as mapValues
+    , "morloc_map_map_keys" as mapKeys
+    , "morloc_map_filter" as filterMap
+    , "morloc_map_empty" as emptyMap
+    , "morloc_map_singleton" as singleton
+    , "morloc_map_member" as member
+    , "morloc_map_union" as union
+    , "morloc_map_union_with" as unionWith
+    , "morloc_map_intersection_with" as intersectionWith
+    , "morloc_map_difference" as difference
+    , "morloc_map_map_with_key" as mapWithKey
+    , "morloc_map_fold_with_key" as foldWithKey
+    )
+
+instance Sizeable (Map a b) where
+  source Rust from "map.rs" ("morloc_map_size" as size)
+
+instance Packable [(key, val)] (Map key val) where
+  source Rust from "map.rs"
+   ( "morloc_map_pack" as pack
+   , "morloc_map_unpack" as unpack
+   )
+
+instance Packable [(Str, val)] (Map Str val) where
+  source Rust from "map.rs"
+   ( "morloc_map_pack" as pack
+   , "morloc_map_unpack" as unpack
+   )

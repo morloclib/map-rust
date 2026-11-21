@@ -1,0 +1,12 @@
+name: map-rust
+library: std
+version: 0.1.0
+homepage: https://github.com/morloclib/map-rust
+synopsis: Rust implementations for map operations
+description: Rust implementations for map operations
+category: data
+license: MIT
+author: "Zebulun Arendsee"
+maintainer: "z@morloc.io"
+github: https://github.com/morloclib/map-rust
+bug-reports: https://github.com/morloclib/map-rust
