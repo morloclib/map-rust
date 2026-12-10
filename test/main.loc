@@ -1,4 +1,4 @@
-module test-map-rust (test)
+module map-rust.test (test)
 
 import map.test (test)
 import map-rust
